@@ -230,19 +230,20 @@ form{display:flex;flex-direction:column;gap:14px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:6px;font-size:14px;z-index:60;box-shadow:var(--shadow)}
 
 /* Lo último */
-.intro{display:flex;flex-direction:column;gap:12px;border-top:2px solid var(--ink);padding-top:12px}
+.intro{display:flex;flex-direction:column;gap:8px;border-top:2px solid var(--ink);padding-top:10px}
 .intro-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 18px}
-.intro-top h2{margin:0;font-family:var(--f-display);font-weight:800;font-size:28px;text-transform:uppercase;letter-spacing:.02em;line-height:1}
+.intro-top h2{margin:0;font-family:var(--f-display);font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.02em;line-height:1}
 .intro-count{color:var(--muted);font-size:14px}
 .intro-count b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
-.feat{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(272px,1fr);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
-.feat .card{scroll-snap-align:start;height:100%;padding-block:13px}
-.feat .card h3{font-size:15.5px}
+.feat{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.feat .card{scroll-snap-align:start;height:100%;padding:8px 10px 9px 13px;gap:3px}
+.feat .card h3{font-size:13.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.feat .card .tags,.feat .card .new{display:none}
 .card .lead{margin:0;font-size:13.5px;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.feat .card .tags{margin-top:auto;padding-top:2px}
-.trend{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;color:var(--muted)}
+.trend{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;font-size:13px;color:var(--muted);overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.trend>span,.tchip{white-space:nowrap;flex:none}
 .trend>span{margin-right:2px}
-.tchip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:3px 11px;font-size:13px;cursor:pointer;color:var(--ink)}
+.tchip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:2px 10px;font-size:12.5px;cursor:pointer;color:var(--ink)}
 .tchip:hover{border-color:var(--ink)}
 .tchip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .tchip small{opacity:.6;font-variant-numeric:tabular-nums;margin-left:4px;font-size:12px}
@@ -322,17 +323,9 @@ form{display:flex;flex-direction:column;gap:14px}
 .rmain>section>h3{margin:0 0 8px;font-family:var(--f-display);font-weight:800;font-size:24px;text-transform:uppercase}
 .rnew{border-left:4px solid var(--accent);padding-left:14px}
 
-/* Pie */
-.foot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px 48px;border-top:2px solid var(--ink);padding-top:16px;margin-top:18px;font-size:14px;color:var(--muted)}
-.foot h2{margin:0 0 6px;font-family:var(--f-display);font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.02em;color:var(--ink)}
-.foot p{margin:0 0 10px;max-width:64ch}
-.foot dl{margin:0;display:flex;flex-direction:column;gap:8px}
-.foot dt{color:var(--ink);font-weight:600;display:flex;align-items:center;gap:7px}
-.foot dd{margin:0 0 0 17px}
-.foot .mad{grid-column:1/-1;max-width:none;border-top:1px solid var(--line);padding-top:12px;margin:0;color:var(--ink)}
 
 @media (max-width:900px){
-  .mapgrid,.fgrid,.foot,.tgrid,.tpanels,.rgrid{grid-template-columns:minmax(0,1fr)}
+  .mapgrid,.fgrid,.tgrid,.tpanels,.rgrid{grid-template-columns:minmax(0,1fr)}
   .tindex{display:none}
   .tsel{display:flex}
   .erow{grid-template-columns:minmax(0,1fr) 120px}
@@ -351,10 +344,7 @@ form{display:flex;flex-direction:column;gap:14px}
   .grid2,.grid3{grid-template-columns:minmax(0,1fr)}
   .kv{grid-template-columns:minmax(0,1fr)}
   .tab{font-size:17px;padding:9px 11px}
-  .feat{grid-auto-columns:84%}
-  .trend{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-  .trend>span{white-space:nowrap}
-  .tchip{white-space:nowrap;flex:none}
+  .feat{grid-auto-columns:68%}
   .mapnote{position:static;padding:6px 10px 8px;background:var(--sea)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -478,18 +468,6 @@ form{display:flex;flex-direction:column;gap:14px}
       </section>
     </div>
   </main>
-  <footer class="foot">
-    <section>
-      <h2>Cómo se arma</h2>
-      <p>Cada mañana se revisan, en este orden, redes internacionales de ciudades y organismos multilaterales, sitios de gobiernos locales, cuentas de alcaldes, referentes académicos y think tanks. Los medios se usan solo cuando no hay una fuente primaria.</p>
-      <p>Cada noticia se contrasta con su fuente antes de publicarse y lleva un resumen propio con las cifras que la fuente respalda. Hacé clic en cualquier noticia para leer el resumen y abrir la nota original.</p>
-    </section>
-    <section>
-      <h2>Categorías</h2>
-      <dl id="foot-ejes"></dl>
-    </section>
-    <p class="mad">Radar Urbano es un proyecto de <a href="https://movimientoaldesarrollo.substack.com" target="_blank" rel="noopener">Movimiento al Desarrollo</a>. <a href="https://movimientoaldesarrollo.substack.com/subscribe" target="_blank" rel="noopener">Suscribite al newsletter</a> para recibir cada semana la Bitácora Urbana y la Internacional.</p>
-  </footer>
 </div>
 
 <div class="overlay" id="ov-detail" hidden><div class="panel" id="detail" role="dialog" aria-modal="true" aria-labelledby="d-title"></div></div>
@@ -882,9 +860,9 @@ function renderIntro(){
   const ult = state.publico ? SNAPSHOT.fecha : todos.reduce((m,i)=>(i.fecha||"")>m?i.fecha:m,"");
   $("#intro-count").innerHTML = state.loaded && todos.length ? `<b>${todos.length}</b> noticias de <b>${ciudades}</b> ciudades en <b>${paises}</b> países. Última carga: ${fmtFecha(ult)}.` : "";
   const ord = [...todos].sort((a,b)=>(b.fecha||"").localeCompare(a.fecha||""));
-  let feat = ord.filter(esNueva).slice(0,8);
+  let feat = ord.filter(esNueva).slice(0,6);
   if(feat.length<4) feat = ord.slice(0,6);
-  $("#feat").innerHTML = feat.length ? feat.map(it=>card(it,{lead:true})).join("") : (state.loaded?"":emptyBlock());
+  $("#feat").innerHTML = feat.length ? feat.map(it=>card(it)).join("") : (state.loaded?"":emptyBlock());
   /* Temas con más movimiento en los últimos 30 días de carga */
   const top = ord[0]?.fecha;
   let trend = [];
@@ -1140,7 +1118,6 @@ function initControls(){
   $("#btn-assist").onclick=assist;
   $("#form").addEventListener("submit",save);
   $("#i-ejes").addEventListener("change",ev=>{ const v=ev.target.value; if(ev.target.checked){ if(!ejeOrden.includes(v)) ejeOrden.push(v);} else ejeOrden=ejeOrden.filter(x=>x!==v); });
-  $("#foot-ejes").innerHTML = EJES.map(e=>`<div><dt><i class="dot" style="background:${ejeColor(e.id)}"></i>${esc(e.nombre)}</dt><dd>${esc(e.subs.join(", "))}.</dd></div>`).join("");
   buildForm();
 }
 function irATema(t){ state.tema=t; closeOv("#ov-detail"); const h="temas/"+encodeURIComponent(t); if(location.hash.slice(1)===h) render(); else location.hash=h; setTimeout(()=>{ try{ $("#tabs").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} },50); }
