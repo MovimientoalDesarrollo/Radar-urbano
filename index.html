@@ -260,6 +260,68 @@ form{display:flex;flex-direction:column;gap:14px}
 .relitem{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;text-align:left;background:none;border:0;border-radius:4px;padding:6px 4px;cursor:pointer;font-size:14px;line-height:1.35}
 .relitem:hover{background:var(--soft)}
 .relitem span{color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
+/* Seguí un tema */
+.tgrid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;align-items:start}
+.tindex{display:flex;flex-direction:column;gap:14px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;padding-right:4px}
+.tindex .grp{display:flex;flex-direction:column;gap:1px}
+.tindex .grp-h{display:flex;align-items:center;gap:7px;font-weight:700;font-size:13.5px;margin-bottom:3px}
+.tlink{display:flex;justify-content:space-between;gap:8px;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:4px 8px;font-size:13.5px;cursor:pointer;color:var(--ink);border-radius:0 4px 4px 0}
+.tlink:hover{background:var(--soft)}
+.tlink[aria-current="true"]{border-left-color:var(--c);background:var(--paper);font-weight:600}
+.tlink span{color:var(--muted);font-variant-numeric:tabular-nums}
+.tlink[disabled]{opacity:.4;cursor:default}
+.tmain{display:flex;flex-direction:column;gap:16px;min-width:0}
+.tsel{display:none}
+.thead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 20px;border-top:4px solid var(--c);padding-top:10px}
+.thead h2{margin:0;font-family:var(--f-display);font-weight:800;font-size:clamp(34px,5vw,48px);line-height:.95;text-transform:uppercase}
+.thead p{margin:6px 0 0;color:var(--muted);max-width:60ch}
+.thead p b{color:var(--ink);font-variant-numeric:tabular-nums}
+.tactions{display:flex;gap:8px;flex-wrap:wrap}
+.tpanels{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;align-items:start}
+.tbox{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.tbox h3{margin:0;font-size:14px;font-weight:700}
+.tbox .hint{margin:0;font-size:12.5px;color:var(--muted)}
+#t-map{display:block;width:100%;height:auto;background:var(--sea);border-radius:4px}
+#t-map .marker{cursor:pointer}
+.weeks{display:flex;align-items:flex-end;gap:4px;height:150px;padding-top:16px}
+.wk{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;min-width:0}
+.wk i{display:block;width:100%;background:var(--c);border-radius:3px 3px 0 0;min-height:2px}
+.wk b{font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.wk span{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.etapas{display:flex;flex-direction:column}
+.erow{display:grid;grid-template-columns:170px 150px minmax(0,1fr);gap:12px;align-items:start;padding:9px 0;border-top:1px solid var(--line)}
+.erow:first-child{border-top:0}
+.erow .en{font-weight:600;font-size:14px}
+.erow .en small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.ebar{display:flex;align-items:center;gap:8px;padding-top:3px}
+.ebar i{display:block;height:10px;background:var(--c);border-radius:2px}
+.ebar b{font-size:13px;font-variant-numeric:tabular-nums}
+.ecities{display:flex;flex-wrap:wrap;gap:5px}
+.cchip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:2px 10px;font-size:12.5px;cursor:pointer;color:var(--ink)}
+.cchip:hover{border-color:var(--ink)}
+.cchip.glob{border-style:dashed}
+.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+/* Mi radar */
+.btn .badge{background:var(--accent);color:var(--accent-ink);border-radius:999px;font-size:11.5px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.btn.primary .badge{background:var(--accent-ink);color:var(--accent)}
+.follow[aria-pressed="true"]{background:var(--soft);border-color:var(--ink)}
+.rgrid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+.rside{display:flex;flex-direction:column;gap:14px}
+.rside h2{margin:0;font-family:var(--f-display);font-weight:800;font-size:34px;text-transform:uppercase;line-height:1}
+.rside p{margin:0;color:var(--muted);font-size:14px}
+.rgroup{display:flex;flex-direction:column;gap:6px}
+.rgroup h3{margin:0;font-size:13.5px;font-weight:700}
+.ritem{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:6px 6px 6px 10px;font-size:14px}
+.ritem button.go{background:none;border:0;padding:0;cursor:pointer;text-align:left;font-weight:600;color:var(--ink)}
+.ritem button.go:hover{text-decoration:underline}
+.ritem small{color:var(--muted);font-weight:400;margin-left:6px}
+.ritem .x{border:0;background:none;cursor:pointer;color:var(--muted);font-size:18px;line-height:1;padding:2px 6px;border-radius:4px}
+.ritem .x:hover{background:var(--soft);color:var(--ink)}
+.sugg{display:flex;flex-wrap:wrap;gap:6px}
+.rmain{display:flex;flex-direction:column;gap:18px;min-width:0}
+.rmain>section>h3{margin:0 0 8px;font-family:var(--f-display);font-weight:800;font-size:24px;text-transform:uppercase}
+.rnew{border-left:4px solid var(--accent);padding-left:14px}
+
 /* Pie */
 .foot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px 48px;border-top:2px solid var(--ink);padding-top:16px;margin-top:18px;font-size:14px;color:var(--muted)}
 .foot h2{margin:0 0 6px;font-family:var(--f-display);font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.02em;color:var(--ink)}
@@ -270,7 +332,11 @@ form{display:flex;flex-direction:column;gap:14px}
 .foot .mad{grid-column:1/-1;max-width:none;border-top:1px solid var(--line);padding-top:12px;margin:0;color:var(--ink)}
 
 @media (max-width:900px){
-  .mapgrid,.fgrid,.foot{grid-template-columns:minmax(0,1fr)}
+  .mapgrid,.fgrid,.foot,.tgrid,.tpanels,.rgrid{grid-template-columns:minmax(0,1fr)}
+  .tindex{display:none}
+  .tsel{display:flex}
+  .erow{grid-template-columns:minmax(0,1fr) 120px}
+  .erow .ecities{grid-column:1/-1}
   .list{max-height:none}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stat{border-right:0;margin-right:0;padding-right:0;border-bottom:1px solid var(--line)}
@@ -304,6 +370,7 @@ form{display:flex;flex-direction:column;gap:14px}
     </div>
     <div class="head-actions">
       <span class="pubnote mono" id="pub-note" hidden></span>
+      <button class="btn" id="btn-radar" type="button">Mi radar <span class="badge" id="radar-n" hidden></span></button>
       <button class="btn primary" id="btn-add" type="button" hidden>＋ Sumar noticia</button>
     </div>
   </header>
@@ -337,9 +404,11 @@ form{display:flex;flex-direction:column;gap:14px}
 
   <nav class="tabs" role="tablist" id="tabs">
     <button class="tab" role="tab" data-v="mapa">Mapa</button>
+    <button class="tab" role="tab" data-v="temas">Seguí un tema</button>
     <button class="tab" role="tab" data-v="ejes">Categorías</button>
     <button class="tab" role="tab" data-v="cronologia">Cronología</button>
     <button class="tab" role="tab" data-v="ciudades">Ciudades</button>
+    <button class="tab" role="tab" data-v="radar">Mi radar</button>
     <button class="tab" role="tab" data-v="fuentes">Fuentes</button>
   </nav>
 
@@ -354,11 +423,32 @@ form{display:flex;flex-direction:column;gap:14px}
         </div>
       </div>
       <aside class="side">
-        <div class="side-head"><h2 id="side-title">Últimas noticias</h2><button class="btn small ghost" id="btn-allcities" type="button" hidden>Ver todas</button></div>
+        <div class="side-head"><h2 id="side-title">Últimas noticias</h2><span style="display:flex;gap:6px"><span id="side-follow"></span><button class="btn small ghost" id="btn-allcities" type="button" hidden>Ver todas</button></span></div>
         <div class="sidetabs" id="sidetabs" role="radiogroup" aria-label="Qué noticias ver"><button type="button" class="seg" data-s="ciudades">En ciudades<small id="n-ciud"></small></button><button type="button" class="seg" data-s="global">Agenda global<small id="n-glob"></small></button></div>
         <p class="side-sub" id="side-sub" hidden></p>
         <div class="list" id="side-list"></div>
       </aside>
+    </div>
+  </main>
+  <main id="view-temas" class="view" hidden>
+    <div class="tgrid">
+      <nav class="tindex" id="t-index" aria-label="Temas"></nav>
+      <div class="tmain">
+        <div class="field-inline tsel"><label for="t-select">Elegí un tema</label><select id="t-select"></select></div>
+        <div class="thead" id="t-head"></div>
+        <div class="tpanels">
+          <section class="tbox"><h3>Dónde pasa</h3><svg id="t-map" viewBox="0 0 960 500" role="img" aria-label="Ciudades con noticias sobre este tema"></svg><p class="hint">Tocá una ciudad para ver sus noticias en el mapa principal.</p></section>
+          <section class="tbox"><h3>Cuándo</h3><div class="weeks" id="t-weeks"></div><p class="hint" id="t-weeks-note">Noticias por semana, últimas 12 semanas.</p></section>
+        </div>
+        <section class="tbox"><h3>Cómo responden las ciudades</h3><p class="hint">Cada fila es un tipo de hecho: de los anuncios a las obras terminadas, más datos, cumbres y conflictos.</p><div class="etapas" id="t-etapas"></div></section>
+        <section class="tmain" style="gap:8px"><h3 style="margin:0;font-size:15px">Todas las noticias del tema</h3><div class="tlist" id="t-list"></div></section>
+      </div>
+    </div>
+  </main>
+  <main id="view-radar" class="view" hidden>
+    <div class="rgrid">
+      <aside class="rside" id="r-side"></aside>
+      <div class="rmain" id="r-main"></div>
     </div>
   </main>
   <main id="view-ejes" class="view" hidden>
@@ -477,7 +567,7 @@ const ejeColor = id=>`var(${(EJE[id]||{v:"--muted"}).v})`;
 const fmtFecha = f=>{ if(!f) return "s/f"; const [y,m,d]=f.split("-").map(Number); return `${d} ${MESES[m-1].slice(0,3)} ${y}`; };
 const safeHref = u=>/^https?:\/\//i.test(u||"")?u:"";
 
-const state = {items:[], ejes:new Set(EJES.map(e=>e.id)), region:"", etapa:"", rev:"", sub:"", actor:"", grupo:"eje", fuentes:[], sync:null, periodo:"todo", q:"", vista:"mapa", ciudad:null, loaded:false, db:null, dbMissing:false, sample:null, canWrite:false, publico:false, editId:null, sideTab:"ciudades", lim:{}, sig:"", newCut:"", urlAbierta:false};
+const state = {items:[], ejes:new Set(EJES.map(e=>e.id)), region:"", etapa:"", rev:"", sub:"", actor:"", grupo:"eje", fuentes:[], sync:null, periodo:"todo", q:"", vista:"mapa", ciudad:null, loaded:false, db:null, dbMissing:false, sample:null, canWrite:false, publico:false, editId:null, tema:"", radar:null, prevVistos:null, primeraVisita:true, detailId:null, sideTab:"ciudades", lim:{}, sig:"", newCut:"", urlAbierta:false};
 
 /* ---------- filtros ---------- */
 const norm = t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
@@ -487,7 +577,7 @@ function puntaje(it, terms){
   for(const t of terms){ let best=0; for(const [txt,w] of campos){ if(txt.includes(t)) best=Math.max(best,w); } if(!best) return 0; total+=best; }
   return total;
 }
-function filtrados(){
+function filtrados(opts={}){
   const terms = norm(state.q).split(/\s+/).filter(Boolean);
   let desde = null;
   if(state.periodo!=="todo"){ const d=new Date(); d.setMonth(d.getMonth()-Number(state.periodo)); desde=d.toISOString().slice(0,10); }
@@ -497,7 +587,7 @@ function filtrados(){
     if(state.region && it.region!==state.region) return false;
     if(state.etapa && it.etapa!==state.etapa) return false;
     if(state.actor && it.actor!==state.actor) return false;
-    if(state.sub && !(it.subtemas||[]).includes(state.sub)) return false;    if(state.rev==="si" && !it.revisar) return false;
+    if(state.sub && !opts.sinSub && !(it.subtemas||[]).includes(state.sub)) return false;    if(state.rev==="si" && !it.revisar) return false;
     if(state.rev==="no" && it.revisar) return false;
     if(desde && (it.fecha||"")<desde) return false;
     if(terms.length){ it._score=puntaje(it,terms); if(!it._score) return false; } else it._score=0;
@@ -606,6 +696,123 @@ function renderMapa(list){
   $("#side-list").innerHTML = side.length ? paged("side", side, 10) : emptyBlock();
 }
 
+/* ---------- Mi radar: lo que sigue cada lector, guardado en su navegador ---------- */
+const RADAR_KEY="radarUrbano.v1";
+function cargarRadar(){ try{ const r=JSON.parse(localStorage.getItem(RADAR_KEY)||"{}"); return {ciudades:r.ciudades||[], temas:r.temas||[], vistos:Array.isArray(r.vistos)?r.vistos:null}; }catch(e){ return {ciudades:[],temas:[],vistos:null}; } }
+function guardarRadar(){ try{ localStorage.setItem(RADAR_KEY, JSON.stringify(state.radar)); }catch(e){} }
+function marcarVistos(){
+  if(state.prevVistos) return;
+  state.primeraVisita = state.radar.vistos===null;
+  state.prevVistos = new Set(state.radar.vistos||[]);
+  state.radar.vistos = visibles().map(i=>i.id); guardarRadar();
+}
+const sigue = (tipo,v)=> (tipo==="ciudad"?state.radar.ciudades:state.radar.temas).includes(v);
+const enRadar = it => state.radar.ciudades.includes(cityKey(it)) || (it.subtemas||[]).some(t=>state.radar.temas.includes(t));
+function novedades(){ if(state.primeraVisita || !state.prevVistos) return []; return visibles().filter(i=>enRadar(i) && !state.prevVistos.has(i.id)); }
+function seguirBtn(tipo, v, label){
+  const on = sigue(tipo,v);
+  return `<button type="button" class="btn small follow" data-follow="${tipo}" data-val="${esc(v)}" aria-pressed="${on}">${on?"★ Siguiendo":"☆ Seguir"}${label?" "+esc(label):""}</button>`;
+}
+function toggleSeguir(tipo, v){
+  const arr = tipo==="ciudad"?state.radar.ciudades:state.radar.temas;
+  const i = arr.indexOf(v);
+  if(i>=0){ arr.splice(i,1); toast("Quitado de Mi radar"); } else { arr.push(v); toast("Agregado a Mi radar"); }
+  guardarRadar(); render(); if(!$("#ov-detail").hidden && state.detailId) openDetail(state.detailId);
+}
+const nombreCiudad = k=>{ const [c,p]=k.split("|"); return {c,p}; };
+function renderRadar(){
+  const R=state.radar, todos=visibles();
+  const nuevas = novedades();
+  const mias = todos.filter(enRadar).sort((a,b)=>(b.fecha||"").localeCompare(a.fecha||""));
+  const nada = !R.ciudades.length && !R.temas.length;
+  const cuenta = (f)=>todos.filter(f).length;
+  const topC = d3.groups(todos.filter(i=>i.alcance!=="global"),cityKey).sort((a,b)=>b[1].length-a[1].length).slice(0,6).map(([k])=>k).filter(k=>!R.ciudades.includes(k));
+  const topT = Object.entries(todos.reduce((m,i)=>{(i.subtemas||[]).forEach(t=>m[t]=(m[t]||0)+1);return m;},{})).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([t])=>t).filter(t=>!R.temas.includes(t));
+  $("#r-side").innerHTML = `<h2>Mi radar</h2>
+    <p>${nada?"Elegí ciudades y temas para seguir. Cuando vuelvas, vas a ver acá qué hay de nuevo sobre ellos.":`Seguís ${R.ciudades.length} ${R.ciudades.length===1?"ciudad":"ciudades"} y ${R.temas.length} ${R.temas.length===1?"tema":"temas"}.`} Se guarda en este navegador, sin registrarte.</p>
+    ${R.ciudades.length?`<div class="rgroup"><h3>Ciudades</h3>${R.ciudades.map(k=>{const {c,p}=nombreCiudad(k);return `<div class="ritem"><button type="button" class="go" data-gocity="${esc(k)}">${esc(c)}<small>${esc(p)} · ${cuenta(i=>cityKey(i)===k)}</small></button><button type="button" class="x" data-follow="ciudad" data-val="${esc(k)}" aria-label="Dejar de seguir ${esc(c)}">×</button></div>`;}).join("")}</div>`:""}
+    ${R.temas.length?`<div class="rgroup"><h3>Temas</h3>${R.temas.map(t=>`<div class="ritem"><button type="button" class="go" data-gotema="${esc(t)}">${esc(t)}<small>${cuenta(i=>(i.subtemas||[]).includes(t))}</small></button><button type="button" class="x" data-follow="tema" data-val="${esc(t)}" aria-label="Dejar de seguir ${esc(t)}">×</button></div>`).join("")}</div>`:""}
+    ${topC.length?`<div class="rgroup"><h3>Sumá ciudades</h3><div class="sugg">${topC.map(k=>`<button type="button" class="tchip" data-follow="ciudad" data-val="${esc(k)}">＋ ${esc(nombreCiudad(k).c)}</button>`).join("")}</div></div>`:""}
+    ${topT.length?`<div class="rgroup"><h3>Sumá temas</h3><div class="sugg">${topT.map(t=>`<button type="button" class="tchip" data-follow="tema" data-val="${esc(t)}">＋ ${esc(t)}</button>`).join("")}</div></div>`:""}`;
+  $("#r-main").innerHTML = nada
+    ? `<div class="empty"><strong>Tu radar está vacío</strong>Sumá ciudades o temas desde la columna de la izquierda, o tocá “Seguir” cuando mires una ciudad en el mapa o un tema en “Seguí un tema”.</div>`
+    : `${nuevas.length?`<section class="rnew"><h3>Nuevo desde tu última visita · ${nuevas.length}</h3><div class="tlist">${nuevas.map(it=>card(it,{lead:true})).join("")}</div></section>`:`<p style="margin:0;color:var(--muted)">${state.primeraVisita?"La próxima vez que entres vas a ver acá las noticias nuevas sobre lo que seguís.":"No hay noticias nuevas sobre lo que seguís desde tu última visita."}</p>`}
+       <section><h3>Todo lo de tu radar · ${mias.length}</h3><div class="tlist">${mias.length?paged("radar", mias.filter(i=>!nuevas.includes(i)), 12):`<div class="empty">Todavía no hay noticias sobre lo que seguís.</div>`}</div></section>`;
+}
+function badgeRadar(){ const n=novedades().length, b=$("#radar-n"); b.hidden=!n; b.textContent=n; $("#btn-radar").classList.toggle("primary", !!n); $("#btn-radar").title = n?`${n} noticias nuevas sobre lo que seguís`:"Ciudades y temas que seguís"; }
+
+/* ---------- Seguí un tema ---------- */
+const TODOS_SUBS = EJES.flatMap(e=>e.subs);
+const ejeDeSub = t=>EJES.find(e=>e.subs.includes(t));
+const ORDEN_ETAPAS = [["anuncio","Anunciaron o planificaron"],["norma","Regularon"],["aprobado","Aprobaron o financiaron"],["ejecucion","Están ejecutando"],["inaugurado","Inauguraron"],["dato","Datos, informes y rankings"],["evento","Cumbres y eventos"],["eleccion","Elecciones"],["protesta","Protestas y conflictos"]];
+let tMapReady=false, tProj, tMarkers, tK=1;
+function initTemaMap(){
+  const svg0=d3.select("#t-map"); tProj=d3.geoNaturalEarth1().fitExtent([[8,8],[952,492]],{type:"Sphere"}); const path=d3.geoPath(tProj);
+  const svg=svg0.append("g").attr("id","t-zoom");
+  svg.append("path").datum(d3.geoGraticule10()).attr("class","grat").attr("d",path);
+  if(WORLD && window.topojson) svg.append("g").selectAll("path").data(topojson.feature(WORLD,WORLD.objects.countries).features).join("path").attr("class","country").attr("d",path);
+  tMarkers=svg.append("g"); tMapReady=true;
+}
+function renderTemas(){
+  const base = filtrados({sinSub:true});
+  const cnt = {}; base.forEach(i=>(i.subtemas||[]).forEach(t=>cnt[t]=(cnt[t]||0)+1));
+  if(!state.tema || !TODOS_SUBS.includes(state.tema)) state.tema = Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0]?.[0] || TODOS_SUBS[0];
+  const t=state.tema, e=ejeDeSub(t), col=ejeColor(e?.id);
+  $("#view-temas").style.setProperty("--c", col);
+  $("#t-index").innerHTML = EJES.map(ej=>`<div class="grp"><div class="grp-h"><i class="dot" style="background:${ejeColor(ej.id)}"></i>${esc(ej.nombre)}</div>${ej.subs.map(s=>`<button type="button" class="tlink" style="--c:${ejeColor(ej.id)}" data-tema="${esc(s)}" aria-current="${s===t}" ${cnt[s]?"":"disabled"}>${esc(s)}<span>${cnt[s]||0}</span></button>`).join("")}</div>`).join("");
+  $("#t-select").innerHTML = EJES.map(ej=>`<optgroup label="${esc(ej.nombre)}">${ej.subs.map(s=>`<option value="${esc(s)}" ${s===t?"selected":""}>${esc(s)} (${cnt[s]||0})</option>`).join("")}</optgroup>`).join("");
+  const its = base.filter(i=>(i.subtemas||[]).includes(t));
+  const ciudades = new Set(its.filter(i=>i.alcance!=="global").map(cityKey));
+  const paises = new Set(its.filter(i=>i.pais).map(i=>i.pais));
+  const desde = its.reduce((m,i)=>(!m||(i.fecha||"")<m)?i.fecha:m,"");
+  const activos = filtrosActivos().filter(f=>f!==state.sub);
+  $("#t-head").innerHTML = `<div><h2>${esc(t)}</h2><p>${its.length?`<b>${its.length}</b> ${its.length===1?"noticia":"noticias"} en <b>${ciudades.size}</b> ${ciudades.size===1?"ciudad":"ciudades"} de <b>${paises.size}</b> ${paises.size===1?"país":"países"}, desde el ${fmtFecha(desde)}. Categoría: ${esc(e?.nombre||"")}.`:"No hay noticias sobre este tema con los filtros actuales."}${activos.length?` Filtros aplicados: ${esc(activos.join(", "))}.`:""}</p></div>
+    <div class="tactions">${seguirBtn("tema",t,"este tema")}${state.publico?`<button type="button" class="btn small" id="t-copy">Copiar enlace</button>`:""}</div>`;
+  const tc=$("#t-copy"); if(tc) tc.onclick=()=>{ const l=location.origin+location.pathname+"#temas/"+encodeURIComponent(t); (navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>toast("Enlace copiado")).catch(()=>toast(l)); };
+  /* mapa del tema */
+  if(window.d3 && !tMapReady) initTemaMap();
+  if(tMarkers){
+    const groups = d3.groups(its.filter(conCoords), cityKey).map(([key,items])=>({key,items,lat:+items[0].lat,lng:+items[0].lng})).sort((a,b)=>b.items.length-a.items.length);
+    /* acercar el mapa a la zona donde están las ciudades del tema */
+    const pts = groups.map(d=>tProj([d.lng,d.lat]));
+    tK=1; let tx=0, ty=0;
+    if(pts.length){
+      const xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]);
+      const x0=Math.min(...xs)-40, x1=Math.max(...xs)+40, y0=Math.min(...ys)-40, y1=Math.max(...ys)+40;
+      tK=Math.max(1,Math.min(4, 960/(x1-x0), 500/(y1-y0)));
+      const cx=(x0+x1)/2, cy=(y0+y1)/2;
+      tx=Math.min(0,Math.max(960-960*tK, 480-cx*tK)); ty=Math.min(0,Math.max(500-500*tK, 250-cy*tK));
+    }
+    d3.select("#t-zoom").transition().duration(state._tPrev===t?0:400).attr("transform",`translate(${tx},${ty}) scale(${tK})`);
+    d3.select("#t-zoom").selectAll(".country").attr("stroke-width",.5/tK);
+    state._tPrev=t;
+    tMarkers.selectAll("g.marker").data(groups,d=>d.key).join(en=>{ const g=en.append("g").attr("class","marker"); g.append("circle"); g.append("text"); g.append("title"); return g; })
+      .attr("transform",d=>{const p=tProj([d.lng,d.lat]);return `translate(${p[0]},${p[1]})`;})
+      .each(function(d){ const g=d3.select(this), r=6+Math.sqrt(d.items.length)*3.6;
+        g.select("circle").attr("r",r/tK).attr("fill",col).attr("fill-opacity",.9).attr("stroke","var(--paper)").attr("stroke-width",1.2/tK);
+        g.select("text").attr("font-size",11/tK).text(d.items.length>1?d.items.length:"");
+        g.select("title").text(`${d.items[0].ciudad}: ${d.items.length} ${d.items.length===1?"noticia":"noticias"}`); })
+      .on("click",(ev,d)=>{ state.ciudad=d.key; location.hash="mapa"; });
+  }
+  /* semanas */
+  const top = visibles().reduce((m,i)=>(i.fecha||"")>m?i.fecha:m,"");
+  const fin = new Date((top||new Date().toISOString().slice(0,10))+"T12:00:00");
+  const semanas=[]; for(let k=11;k>=0;k--){ const a=new Date(fin); a.setDate(a.getDate()-7*k-6); const b=new Date(fin); b.setDate(b.getDate()-7*k); semanas.push({a:a.toISOString().slice(0,10), b:b.toISOString().slice(0,10)}); }
+  semanas.forEach(w=>w.n=its.filter(i=>i.fecha>=w.a && i.fecha<=w.b).length);
+  const max = Math.max(1,...semanas.map(w=>w.n)), antes = its.filter(i=>(i.fecha||"")<semanas[0].a).length;
+  $("#t-weeks").innerHTML = semanas.map((w,k)=>`<div class="wk" title="${fmtFecha(w.a)} al ${fmtFecha(w.b)}: ${w.n}"><b>${w.n||""}</b><i style="height:${w.n/max*100}%"></i><span>${k%3===0?fmtFecha(w.a).replace(/ \d{4}$/,""):"&nbsp;"}</span></div>`).join("");
+  $("#t-weeks-note").textContent = `Noticias por semana, últimas 12 semanas.${antes?` Hay ${antes} ${antes===1?"anterior":"anteriores"}.`:""}`;
+  /* etapas */
+  const maxE = Math.max(1,...ORDEN_ETAPAS.map(([k])=>its.filter(i=>i.etapa===k).length));
+  $("#t-etapas").innerHTML = ORDEN_ETAPAS.map(([k,nom])=>{
+    const xs = its.filter(i=>i.etapa===k); if(!xs.length) return "";
+    const cs = d3.groups(xs, i=>i.alcance==="global"?"__g":cityKey(i));
+    return `<div class="erow"><div class="en">${esc(nom)}<small>${esc(ETAPAS[k])}</small></div><div class="ebar"><i style="width:${Math.max(6,xs.length/maxE*100)}px"></i><b>${xs.length}</b></div>
+      <div class="ecities">${cs.map(([ck,arr])=> ck==="__g" ? arr.map(i=>`<button type="button" class="cchip glob" data-rel="${esc(i.id)}" title="${esc(i.titulo)}">Global: ${esc(i.fuente||"agenda internacional")}</button>`).join("") : `<button type="button" class="cchip" data-rel="${esc(arr[0].id)}" title="${esc(arr[0].titulo)}">${esc(arr[0].ciudad)}${arr.length>1?` (${arr.length})`:""}</button>`).join("")}</div></div>`;
+  }).join("") || `<div class="empty" style="padding:14px">Sin noticias para mostrar.</div>`;
+  $("#t-list").innerHTML = its.length ? paged("tema-"+t, its.sort((a,b)=>(b.fecha||"").localeCompare(a.fecha||"")), 9) : "";
+}
+
 /* ---------- categorías ---------- */
 function renderEjes(list){
   document.querySelectorAll(".seg").forEach(s=>s.setAttribute("aria-checked",s.dataset.g===state.grupo));
@@ -686,19 +893,20 @@ function renderIntro(){
     const cnt={}; todos.filter(i=>(i.fecha||"")>=desde).forEach(i=>(i.subtemas||[]).forEach(t=>cnt[t]=(cnt[t]||0)+1));
     trend = Object.entries(cnt).filter(([,n])=>n>1).sort((a,b)=>b[1]-a[1]).slice(0,8);
   }
-  $("#trend").innerHTML = trend.length ? `<span>Temas con más movimiento en el último mes:</span>`+trend.map(([t,n])=>`<button type="button" class="tchip" data-sub="${esc(t)}" aria-pressed="${state.sub===t}">${esc(t)}<small>${n}</small></button>`).join("") : "";
+  $("#trend").innerHTML = trend.length ? `<span>Temas con más movimiento en el último mes:</span>`+trend.map(([t,n])=>`<button type="button" class="tchip" data-tema="${esc(t)}">${esc(t)}<small>${n}</small></button>`).join("") : "";
 }
 function render(){
   const top = visibles().reduce((m,i)=>(i.fecha||"")>m?i.fecha:m,"");
   if(top){ const d=new Date(top+"T12:00:00"); d.setDate(d.getDate()-1); state.newCut=d.toISOString().slice(0,10); }
   const sig = JSON.stringify([state.vista,state.q,[...state.ejes],state.region,state.etapa,state.actor,state.sub,state.rev,state.periodo,state.ciudad,state.grupo,state.sideTab]);
   if(sig!==state.sig){ state.sig=sig; state.lim={}; }
-  renderIntro();
+  renderIntro(); badgeRadar();
   const list = filtrados();
   document.querySelectorAll(".chip").forEach(ch=>ch.setAttribute("aria-pressed",state.ejes.has(ch.dataset.eje)));  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.v===state.vista));
   document.querySelectorAll(".view").forEach(v=>v.hidden = v.id!=="view-"+state.vista);
-  ({mapa:renderMapa, ejes:renderEjes, cronologia:renderCrono, ciudades:renderCiudades, fuentes:renderFuentes})[state.vista](list);
+  ({mapa:renderMapa, temas:renderTemas, radar:renderRadar, ejes:renderEjes, cronologia:renderCrono, ciudades:renderCiudades, fuentes:renderFuentes})[state.vista](list);
   $("#btn-add").hidden = !state.canWrite || state.dbMissing;
+  $("#side-follow").innerHTML = state.vista==="mapa" && state.ciudad ? seguirBtn("ciudad", state.ciudad, "") : "";
   document.querySelector('.tab[data-v="fuentes"]').hidden = !state.canWrite;
   document.querySelectorAll(".rev-only").forEach(el=>el.hidden=!state.canWrite);
   const pn=$("#pub-note"); pn.hidden=true; if(state.publico) pn.textContent = SNAPSHOT.fecha?`Versión pública · actualizada el ${fmtFecha(SNAPSHOT.fecha)}`:"Versión pública";
@@ -707,6 +915,7 @@ function render(){
 /* ---------- detalle ---------- */
 function openDetail(id){
   const it = state.items.find(i=>i.id===id); if(!it) return;
+  state.detailId = id;
   const href = safeHref(it.url);
   $("#detail").innerHTML = `
     <div class="panel-top"><div class="meta" style="display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)"><span class="mono">${fmtFecha(it.fecha)}</span>${it.etapa?`<span class="pill etapa">${esc(ETAPAS[it.etapa]||it.etapa)}</span>`:""}</div><button class="btn small ghost" type="button" data-close>Cerrar</button></div>
@@ -721,6 +930,7 @@ function openDetail(id){
       <dt>Carga</dt><dd>${it.origen==="auto"?"Automática":"Manual"}${it.revisar?" · pendiente de revisión":""}</dd>
     </dl>
     ${state.publico?`<div class="share">${href?`<a class="btn small primary" href="${esc(href)}" target="_blank" rel="noopener">Leer la nota original</a>`:""}<button class="btn small" type="button" id="d-copy">Copiar enlace a esta noticia</button>${navigator.share?`<button class="btn small" type="button" id="d-share">Compartir</button>`:""}</div>`:""}
+    ${it.alcance!=="global"||(it.subtemas||[]).length?`<div class="share">${it.alcance!=="global"?seguirBtn("ciudad",cityKey(it),it.ciudad):""}${(it.subtemas||[]).map(t=>`<button type="button" class="btn small ghost" data-tema="${esc(t)}">Ver todo sobre ${esc(t)}</button>`).join("")}</div>`:""}
     ${relacionadas(it)}
     ${state.canWrite&&state.db?`<div class="confirm" id="d-actions">${it.revisar?`<button class="btn small primary" type="button" id="d-ok">Marcar como revisada</button>`:""}<button class="btn small" type="button" id="d-edit">Editar</button><button class="btn small danger" type="button" id="d-del">Eliminar</button></div>`:""}`;
   $("#ov-detail").hidden=false; $("#detail").scrollTop=0;
@@ -906,7 +1116,7 @@ function initControls(){
   $("#more-filters").addEventListener("keydown",e=>{ if(e.key==="Enter" && e.target.matches("select")){ e.preventDefault(); mostrarResultados(); } });
   $("#btn-more").onclick=()=>{ const m=$("#more-filters"), open=m.hidden; m.hidden=!open; $("#btn-more").setAttribute("aria-expanded",open); };
   $("#btn-reset").onclick=()=>{ resetFiltros(); render(); };
-  $("#tabs").onclick=ev=>{ const t=ev.target.closest(".tab"); if(!t) return; location.hash=t.dataset.v; };
+  $("#tabs").onclick=ev=>{ const t=ev.target.closest(".tab"); if(!t) return; location.hash = t.dataset.v==="temas"&&state.tema ? "temas/"+encodeURIComponent(state.tema) : t.dataset.v; };
   window.addEventListener("hashchange",fromHash);
   $("#btn-allcities").onclick=()=>{ if(state.ciudad){ state.ciudad=null; } else { resetFiltros(); } render(); };
   $("#home-link").onclick=e=>{ e.preventDefault(); irAlInicio(); };
@@ -915,26 +1125,34 @@ function initControls(){
     const tr=ev.target.closest("tbody tr[data-city]"); if(tr){ state.ciudad=tr.dataset.city; location.hash="mapa"; return; }
     const rl=ev.target.closest("[data-rel]"); if(rl){ openDetail(rl.dataset.rel); return; }
     const mo=ev.target.closest("[data-more]"); if(mo){ const k=mo.dataset.more; state.lim[k]=(state.lim[k]||+mo.dataset.step)+(+mo.dataset.step); render(); return; }
-    const tc=ev.target.closest(".tchip"); if(tc){ state.sub = state.sub===tc.dataset.sub ? "" : tc.dataset.sub; $("#f-sub").value=state.sub; state.ciudad=null; mostrarResultados(); return; }
+    const fo=ev.target.closest("[data-follow]"); if(fo){ toggleSeguir(fo.dataset.follow, fo.dataset.val); return; }
+    const tm=ev.target.closest("[data-tema]"); if(tm){ irATema(tm.dataset.tema); return; }
+    const gc=ev.target.closest("[data-gocity]"); if(gc){ state.ciudad=gc.dataset.gocity; location.hash="mapa"; return; }
+    const gt=ev.target.closest("[data-gotema]"); if(gt){ irATema(gt.dataset.gotema); return; }
     const sb=ev.target.closest("#sidetabs .seg"); if(sb){ state.sideTab=sb.dataset.s; render(); return; }
     if(ev.target.closest("[data-close]")){ cerrar(ev.target.closest(".overlay")); return; }
     if(ev.target.classList.contains("overlay")) cerrar(ev.target);
   });
   document.addEventListener("keydown",ev=>{ if(ev.key==="Escape") document.querySelectorAll(".overlay").forEach(o=>{ if(!o.hidden) cerrar(o); }); });
   $("#btn-add").onclick=()=>openForm(null);
+  $("#btn-radar").onclick=()=>{ location.hash="radar"; setTimeout(()=>{ try{ $("#tabs").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} },50); };
+  $("#t-select").onchange=e=>irATema(e.target.value);
   $("#btn-assist").onclick=assist;
   $("#form").addEventListener("submit",save);
   $("#i-ejes").addEventListener("change",ev=>{ const v=ev.target.value; if(ev.target.checked){ if(!ejeOrden.includes(v)) ejeOrden.push(v);} else ejeOrden=ejeOrden.filter(x=>x!==v); });
   $("#foot-ejes").innerHTML = EJES.map(e=>`<div><dt><i class="dot" style="background:${ejeColor(e.id)}"></i>${esc(e.nombre)}</dt><dd>${esc(e.subs.join(", "))}.</dd></div>`).join("");
   buildForm();
 }
-function fromHash(){ const h=location.hash.slice(1); state.vista=["mapa","ejes","cronologia","ciudades","fuentes"].includes(h)?h:"mapa"; if(state.vista==="fuentes"&&!state.canWrite) state.vista="mapa"; render(); }
+function irATema(t){ state.tema=t; closeOv("#ov-detail"); const h="temas/"+encodeURIComponent(t); if(location.hash.slice(1)===h) render(); else location.hash=h; setTimeout(()=>{ try{ $("#tabs").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} },50); }
+function fromHash(){ const [h,p]=location.hash.slice(1).split("/"); state.vista=["mapa","temas","radar","ejes","cronologia","ciudades","fuentes"].includes(h)?h:"mapa";
+  if(state.vista==="temas" && p){ try{ const t=decodeURIComponent(p); if(TODOS_SUBS.includes(t)) state.tema=t; }catch(e){} } if(state.vista==="fuentes"&&!state.canWrite) state.vista="mapa"; render(); }
 
 /* ---------- datos ---------- */
 function usarCopiaPublica(){
   state.items = (SNAPSHOT.items||[]).filter(i=>!i.revisar);
   state.publico=true; state.canWrite=false; state.db=null; state.loaded=true;
   if(state.vista==="fuentes") state.vista="mapa";
+  marcarVistos();
   render();
   abrirDesdeURL();
 }
@@ -953,12 +1171,13 @@ async function connect(){
   db.collection("noticias").onSnapshot(snap=>{
     clearTimeout(timer); vivo=true; state.publico=false;
     state.items = snap.docs.map(d=>({id:d.id, ...d.data()}));
-    state.loaded=true; render(); abrirDesdeURL();
+    state.loaded=true; marcarVistos(); render(); abrirDesdeURL();
   }, err=>{ clearTimeout(timer); if(!vivo) usarCopiaPublica(); });
   db.collection("fuentes").onSnapshot(snap=>{ state.fuentes=snap.docs.map(d=>({id:d.id,...d.data()})); if(state.vista==="fuentes") render(); }, ()=>{});
   db.doc("meta/sync").onSnapshot(d=>{ state.sync=d.exists?d.data():null; if(state.vista==="fuentes") render(); }, ()=>{});
 }
 
+state.radar = cargarRadar();
 initControls();
 fromHash();
 connect();
