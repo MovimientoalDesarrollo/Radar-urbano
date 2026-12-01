@@ -6,6 +6,18 @@
 <meta name="description" content="Una herramienta para conocer lo que sucede en las ciudades en términos de desarrollo, innovación y políticas públicas.">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Radar Urbano</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Movimiento al Desarrollo">
+<meta property="og:title" content="Radar Urbano">
+<meta property="og:description" content="Qué están haciendo las ciudades del mundo en desarrollo, infraestructura y políticas públicas. Se actualiza todos los días.">
+<meta property="og:url" content="https://movimientoaldesarrollo.github.io/Radar-urbano/">
+<meta property="og:image" content="https://movimientoaldesarrollo.github.io/Radar-urbano/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EDF0EC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230F5E50'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23fff'/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,6 +65,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tab[hidden],.field-inline[hidden],.pubnote[hidden]{display:none}
 .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:9px 14px;font-weight:600;cursor:pointer}
 .btn:hover{border-color:var(--ink)}
+a.btn{text-decoration:none}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .btn.primary:hover{filter:brightness(1.08)}
 .btn.ghost{background:transparent}
@@ -216,8 +229,48 @@ form{display:flex;flex-direction:column;gap:14px}
 .status.ok{color:var(--e-sos)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:6px;font-size:14px;z-index:60;box-shadow:var(--shadow)}
 
+/* Lo último */
+.intro{display:flex;flex-direction:column;gap:12px;border-top:2px solid var(--ink);padding-top:12px}
+.intro-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 18px}
+.intro-top h2{margin:0;font-family:var(--f-display);font-weight:800;font-size:28px;text-transform:uppercase;letter-spacing:.02em;line-height:1}
+.intro-count{color:var(--muted);font-size:14px}
+.intro-count b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.feat{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(272px,1fr);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.feat .card{scroll-snap-align:start;height:100%;padding-block:13px}
+.feat .card h3{font-size:15.5px}
+.card .lead{margin:0;font-size:13.5px;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.feat .card .tags{margin-top:auto;padding-top:2px}
+.trend{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;color:var(--muted)}
+.trend>span{margin-right:2px}
+.tchip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:3px 11px;font-size:13px;cursor:pointer;color:var(--ink)}
+.tchip:hover{border-color:var(--ink)}
+.tchip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tchip small{opacity:.6;font-variant-numeric:tabular-nums;margin-left:4px;font-size:12px}
+.card .new{font-size:11.5px;font-weight:700;color:var(--accent)}
+.card .eje{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;margin-right:4px}
+.more{align-self:flex-start}
+.sidetabs{display:flex;gap:6px;flex-wrap:wrap}
+.sidetabs[hidden]{display:none}
+.seg small{font-weight:500;opacity:.65;margin-left:4px;font-variant-numeric:tabular-nums}
+.marker.fresh circle.halo{stroke:var(--ink)!important;stroke-opacity:.85!important}
+/* Detalle: compartir y relacionadas */
+.share{display:flex;gap:8px;flex-wrap:wrap}
+.rel{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line);padding-top:14px}
+.rel h3{margin:0 0 6px;font-size:14px;font-weight:700}
+.relitem{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;text-align:left;background:none;border:0;border-radius:4px;padding:6px 4px;cursor:pointer;font-size:14px;line-height:1.35}
+.relitem:hover{background:var(--soft)}
+.relitem span{color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
+/* Pie */
+.foot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px 48px;border-top:2px solid var(--ink);padding-top:16px;margin-top:18px;font-size:14px;color:var(--muted)}
+.foot h2{margin:0 0 6px;font-family:var(--f-display);font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.02em;color:var(--ink)}
+.foot p{margin:0 0 10px;max-width:64ch}
+.foot dl{margin:0;display:flex;flex-direction:column;gap:8px}
+.foot dt{color:var(--ink);font-weight:600;display:flex;align-items:center;gap:7px}
+.foot dd{margin:0 0 0 17px}
+.foot .mad{grid-column:1/-1;max-width:none;border-top:1px solid var(--line);padding-top:12px;margin:0;color:var(--ink)}
+
 @media (max-width:900px){
-  .mapgrid,.fgrid{grid-template-columns:minmax(0,1fr)}
+  .mapgrid,.fgrid,.foot{grid-template-columns:minmax(0,1fr)}
   .list{max-height:none}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stat{border-right:0;margin-right:0;padding-right:0;border-bottom:1px solid var(--line)}
@@ -232,6 +285,11 @@ form{display:flex;flex-direction:column;gap:14px}
   .grid2,.grid3{grid-template-columns:minmax(0,1fr)}
   .kv{grid-template-columns:minmax(0,1fr)}
   .tab{font-size:17px;padding:9px 11px}
+  .feat{grid-auto-columns:84%}
+  .trend{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .trend>span{white-space:nowrap}
+  .tchip{white-space:nowrap;flex:none}
+  .mapnote{position:static;padding:6px 10px 8px;background:var(--sea)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -249,6 +307,12 @@ form{display:flex;flex-direction:column;gap:14px}
       <button class="btn primary" id="btn-add" type="button" hidden>＋ Sumar noticia</button>
     </div>
   </header>
+
+  <section class="intro" aria-labelledby="intro-title">
+    <div class="intro-top"><h2 id="intro-title">Lo último</h2><span class="intro-count" id="intro-count"></span></div>
+    <div class="feat" id="feat"></div>
+    <div class="trend" id="trend"></div>
+  </section>
 
   <section class="filters" aria-label="Filtros">
     <div class="fbar">
@@ -286,14 +350,14 @@ form{display:flex;flex-direction:column;gap:14px}
           <svg id="map" viewBox="0 0 960 500" role="img" aria-label="Mapa de noticias por ciudad"></svg>
           <div class="zoomctl"><button type="button" id="z-in" aria-label="Acercar">+</button><button type="button" id="z-out" aria-label="Alejar">−</button><button type="button" id="z-reset" aria-label="Ver mundo completo">⟲</button></div>
           <div class="maptip" id="maptip"></div>
-          <div class="mapnote">Tamaño = cantidad de noticias · color = eje de la más reciente</div>
+          <div class="mapnote">Tamaño: cantidad de noticias. Color: eje de la más reciente. Borde oscuro: novedades de los últimos días.</div>
         </div>
       </div>
       <aside class="side">
         <div class="side-head"><h2 id="side-title">Últimas noticias</h2><button class="btn small ghost" id="btn-allcities" type="button" hidden>Ver todas</button></div>
+        <div class="sidetabs" id="sidetabs" role="radiogroup" aria-label="Qué noticias ver"><button type="button" class="seg" data-s="ciudades">En ciudades<small id="n-ciud"></small></button><button type="button" class="seg" data-s="global">Agenda global<small id="n-glob"></small></button></div>
         <p class="side-sub" id="side-sub" hidden></p>
         <div class="list" id="side-list"></div>
-        <div class="global" id="global-box" hidden><div class="label">Agenda global (sin ciudad)</div><div class="global" id="global-list"></div></div>
       </aside>
     </div>
   </main>
@@ -324,6 +388,18 @@ form{display:flex;flex-direction:column;gap:14px}
       </section>
     </div>
   </main>
+  <footer class="foot">
+    <section>
+      <h2>Cómo se arma</h2>
+      <p>Cada mañana se revisan, en este orden, redes internacionales de ciudades y organismos multilaterales, sitios de gobiernos locales, cuentas de alcaldes, referentes académicos y think tanks. Los medios se usan solo cuando no hay una fuente primaria.</p>
+      <p>Cada noticia se contrasta con su fuente antes de publicarse y lleva un resumen propio con las cifras que la fuente respalda. Hacé clic en cualquier noticia para leer el resumen y abrir la nota original.</p>
+    </section>
+    <section>
+      <h2>Categorías</h2>
+      <dl id="foot-ejes"></dl>
+    </section>
+    <p class="mad">Radar Urbano es un proyecto de <a href="https://movimientoaldesarrollo.substack.com" target="_blank" rel="noopener">Movimiento al Desarrollo</a>. <a href="https://movimientoaldesarrollo.substack.com/subscribe" target="_blank" rel="noopener">Suscribite al newsletter</a> para recibir cada semana la Bitácora Urbana y la Internacional.</p>
+  </footer>
 </div>
 
 <div class="overlay" id="ov-detail" hidden><div class="panel" id="detail" role="dialog" aria-modal="true" aria-labelledby="d-title"></div></div>
@@ -401,7 +477,7 @@ const ejeColor = id=>`var(${(EJE[id]||{v:"--muted"}).v})`;
 const fmtFecha = f=>{ if(!f) return "s/f"; const [y,m,d]=f.split("-").map(Number); return `${d} ${MESES[m-1].slice(0,3)} ${y}`; };
 const safeHref = u=>/^https?:\/\//i.test(u||"")?u:"";
 
-const state = {items:[], ejes:new Set(EJES.map(e=>e.id)), region:"", etapa:"", rev:"", sub:"", actor:"", grupo:"eje", fuentes:[], sync:null, periodo:"todo", q:"", vista:"mapa", ciudad:null, loaded:false, db:null, dbMissing:false, sample:null, canWrite:false, publico:false, editId:null};
+const state = {items:[], ejes:new Set(EJES.map(e=>e.id)), region:"", etapa:"", rev:"", sub:"", actor:"", grupo:"eje", fuentes:[], sync:null, periodo:"todo", q:"", vista:"mapa", ciudad:null, loaded:false, db:null, dbMissing:false, sample:null, canWrite:false, publico:false, editId:null, sideTab:"ciudades", lim:{}, sig:"", newCut:"", urlAbierta:false};
 
 /* ---------- filtros ---------- */
 const norm = t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
@@ -432,15 +508,23 @@ const cityKey = it=>`${it.ciudad}|${it.pais}`;
 const conCoords = it=>it.alcance!=="global" && Number.isFinite(+it.lat) && Number.isFinite(+it.lng) && it.lat!=="" && it.lng!=="";
 
 /* ---------- tarjeta ---------- */
-function card(it){
-  const ej = it.ejes||[];
+const esNueva = it=>!!state.newCut && (it.fecha||"")>=state.newCut;
+function card(it, opts={}){
+  const ej = it.ejes||[], e0 = ej[0];
   const lugar = it.alcance==="global" ? "Global" : `${esc(it.ciudad)}${it.pais?", "+esc(it.pais):""}`;
-  return `<button type="button" class="card" data-id="${esc(it.id)}" style="--c:${ejeColor(ej[0])}">
-    <div class="meta"><span class="place">${lugar}</span><span class="mono">${fmtFecha(it.fecha)}</span>${it.fuente?`<span>${esc(it.fuente)}</span>`:""}</div>
+  return `<button type="button" class="card" data-id="${esc(it.id)}" style="--c:${ejeColor(e0)}">
+    <div class="meta"><span class="place">${lugar}</span><span class="mono">${fmtFecha(it.fecha)}</span>${esNueva(it)?`<span class="new">Nuevo</span>`:""}</div>
     <h3>${esc(it.titulo)}</h3>
-    <div class="tags">${it.revisar?`<span class="pill rev">Para revisar</span>`:""}${it.etapa?`<span class="pill etapa">${esc(ETAPAS[it.etapa]||it.etapa)}</span>`:""}${ej.map(e=>`<span class="pill" style="color:${ejeColor(e)};border-color:currentColor">${esc(EJE[e]?.corto||e)}</span>`).join("")}${it.actor?`<span class="pill actor">${esc(ACTORES[it.actor]||it.actor)}</span>`:""}</div>
+    ${opts.lead&&it.resumen?`<p class="lead">${esc(it.resumen)}</p>`:""}
+    <div class="tags">${it.revisar?`<span class="pill rev">Para revisar</span>`:""}${e0?`<span class="eje" style="color:${ejeColor(e0)}"><i class="dot" style="background:currentColor"></i>${esc(EJE[e0]?.corto||e0)}</span>`:""}${it.etapa?`<span class="pill etapa">${esc(ETAPAS[it.etapa]||it.etapa)}</span>`:""}${it.fuente?`<span class="pill">${esc(it.fuente)}</span>`:""}</div>
   </button>`;
 }
+/* Muestra una lista por tramos, con botón para ver más */
+function paged(key, arr, size){
+  const n = state.lim[key]||size, vis = arr.slice(0,n), rest = arr.length-vis.length;
+  return vis.map(it=>card(it)).join("") + (rest>0?`<button type="button" class="btn small more" data-more="${esc(key)}" data-step="${size}">Mostrar ${Math.min(size,rest)} más <span style="color:var(--muted);font-weight:500">(quedan ${rest})</span></button>`:"");
+}
+function visibles(){ return state.items.filter(i=>state.canWrite || !i.revisar); }
 function emptyBlock(){
   if(state.dbMissing) return `<div class="empty"><strong>El tablero necesita abrirse en Claude</strong>Las noticias se guardan en la base del tablero. Abrilo desde claude.ai para verlas y cargarlas.</div>`;
   if(!state.loaded) return `<div class="empty"><strong>Cargando noticias…</strong>Trayendo el relevamiento guardado.</div>`;
@@ -491,6 +575,7 @@ function renderMapa(list){
       return g;
     }).attr("transform",d=>{const p=proj([d.lng,d.lat]);return `translate(${p[0]},${p[1]})`;})
       .classed("sel",d=>d.key===state.ciudad)
+      .classed("fresh",d=>d.items.some(esNueva))
       .attr("aria-label",d=>`${d.items[0].ciudad}: ${d.items.length} noticias`)
       .each(function(d){ const c=ejeColor((d.items[0].ejes||[])[0]); d3.select(this).select("circle.core").attr("fill",c).attr("fill-opacity",.92); d3.select(this).select("circle.halo").attr("stroke",c).attr("stroke-opacity",.35); })
       .on("click",(ev,d)=>{ state.ciudad = state.ciudad===d.key?null:d.key; render(); })
@@ -508,14 +593,17 @@ function renderMapa(list){
   const enCiudad = state.ciudad ? list.filter(i=>cityKey(i)===state.ciudad) : null;
   if(state.ciudad && !enCiudad.length) state.ciudad=null;
   const activos = filtrosActivos();
-  const side = state.ciudad ? enCiudad : (activos.length ? list : list.filter(i=>i.alcance!=="global"));
+  const enCiud = list.filter(i=>i.alcance!=="global"), enGlob = list.filter(i=>i.alcance==="global");
+  const conTabs = !state.ciudad && !activos.length && enGlob.length>0;
+  if(!conTabs) state.sideTab="ciudades";
+  const side = state.ciudad ? enCiudad : activos.length ? list : (state.sideTab==="global" ? enGlob : enCiud);
+  $("#sidetabs").hidden = !conTabs;
+  document.querySelectorAll("#sidetabs .seg").forEach(b=>b.setAttribute("aria-checked", b.dataset.s===state.sideTab));
+  $("#n-ciud").textContent = enCiud.length; $("#n-glob").textContent = enGlob.length;
   $("#side-title").textContent = state.ciudad ? `${enCiudad[0].ciudad}` : activos.length ? `Resultados (${side.length})` : "Últimas noticias";
   const sub=$("#side-sub"); sub.hidden = !activos.length || !!state.ciudad; sub.textContent = activos.join(" · ");
   const b=$("#btn-allcities"); b.hidden = !state.ciudad && !activos.length; b.textContent = state.ciudad ? "Ver todas" : "Limpiar búsqueda";
-  $("#side-list").innerHTML = side.length ? side.map(card).join("") : emptyBlock();
-  const glob = (state.ciudad || activos.length) ? [] : list.filter(i=>i.alcance==="global");
-  $("#global-box").hidden = !glob.length;
-  $("#global-list").innerHTML = glob.map(card).join("");
+  $("#side-list").innerHTML = side.length ? paged("side", side, 10) : emptyBlock();
 }
 
 /* ---------- categorías ---------- */
@@ -526,7 +614,7 @@ function renderEjes(list){
   else if(state.grupo==="etapa") grupos = Object.entries(ETAPAS).map(([k,n])=>({nombre:n, c:"var(--ink)", its:list.filter(i=>i.etapa===k)}));
   else grupos = EJES.filter(e=>state.ejes.has(e.id)).map(e=>({nombre:e.nombre, c:ejeColor(e.id), its:list.filter(i=>(i.ejes||[]).includes(e.id))}));
   if(state.grupo!=="eje") grupos = grupos.filter(g=>g.its.length);
-  $("#cols").innerHTML = (list.length?grupos.map(g=>`<section class="col"><div class="col-head" style="--c:${g.c}"><h3>${esc(g.nombre)}</h3><span>${g.its.length}</span></div>${g.its.length?g.its.map(card).join(""):`<div class="empty" style="padding:16px">Sin noticias con estos filtros.</div>`}</section>`).join(""):"") || emptyBlock();
+  $("#cols").innerHTML = (list.length?grupos.map(g=>`<section class="col"><div class="col-head" style="--c:${g.c}"><h3>${esc(g.nombre)}</h3><span>${g.its.length}</span></div>${g.its.length?paged("col-"+g.nombre, g.its, 6):`<div class="empty" style="padding:16px">Sin noticias con estos filtros.</div>`}</section>`).join(""):"") || emptyBlock();
 }
 
 /* ---------- cronología ---------- */
@@ -536,7 +624,7 @@ function renderCrono(list){
   $("#timeline").innerHTML = meses.map(([ym,its])=>{
     const [y,m]=ym.split("-").map(Number);
     const nom = m?`${MESES[m-1]}`:"Sin fecha";
-    return `<section class="month"><h3>${esc(nom)}<small>${y||""} · ${its.length} ${its.length>1?"noticias":"noticia"}</small></h3><div class="items">${its.map(card).join("")}</div></section>`;
+    return `<section class="month"><h3>${esc(nom)}<small>${y||""} · ${its.length} ${its.length>1?"noticias":"noticia"}</small></h3><div class="items">${paged("m-"+ym, its, 12)}</div></section>`;
   }).join("");
 }
 
@@ -580,7 +668,32 @@ async function saveFuente(ev){
 }
 
 /* ---------- render general ---------- */
+function renderIntro(){
+  const todos = visibles();
+  const ciudades = new Set(todos.filter(i=>i.alcance!=="global").map(cityKey)).size;
+  const paises = new Set(todos.filter(i=>i.pais).map(i=>i.pais)).size;
+  const ult = state.publico ? SNAPSHOT.fecha : todos.reduce((m,i)=>(i.fecha||"")>m?i.fecha:m,"");
+  $("#intro-count").innerHTML = state.loaded && todos.length ? `<b>${todos.length}</b> noticias de <b>${ciudades}</b> ciudades en <b>${paises}</b> países. Última carga: ${fmtFecha(ult)}.` : "";
+  const ord = [...todos].sort((a,b)=>(b.fecha||"").localeCompare(a.fecha||""));
+  let feat = ord.filter(esNueva).slice(0,8);
+  if(feat.length<4) feat = ord.slice(0,6);
+  $("#feat").innerHTML = feat.length ? feat.map(it=>card(it,{lead:true})).join("") : (state.loaded?"":emptyBlock());
+  /* Temas con más movimiento en los últimos 30 días de carga */
+  const top = ord[0]?.fecha;
+  let trend = [];
+  if(top){
+    const d=new Date(top+"T12:00:00"); d.setDate(d.getDate()-30); const desde=d.toISOString().slice(0,10);
+    const cnt={}; todos.filter(i=>(i.fecha||"")>=desde).forEach(i=>(i.subtemas||[]).forEach(t=>cnt[t]=(cnt[t]||0)+1));
+    trend = Object.entries(cnt).filter(([,n])=>n>1).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  }
+  $("#trend").innerHTML = trend.length ? `<span>Temas con más movimiento en el último mes:</span>`+trend.map(([t,n])=>`<button type="button" class="tchip" data-sub="${esc(t)}" aria-pressed="${state.sub===t}">${esc(t)}<small>${n}</small></button>`).join("") : "";
+}
 function render(){
+  const top = visibles().reduce((m,i)=>(i.fecha||"")>m?i.fecha:m,"");
+  if(top){ const d=new Date(top+"T12:00:00"); d.setDate(d.getDate()-1); state.newCut=d.toISOString().slice(0,10); }
+  const sig = JSON.stringify([state.vista,state.q,[...state.ejes],state.region,state.etapa,state.actor,state.sub,state.rev,state.periodo,state.ciudad,state.grupo,state.sideTab]);
+  if(sig!==state.sig){ state.sig=sig; state.lim={}; }
+  renderIntro();
   const list = filtrados();
   document.querySelectorAll(".chip").forEach(ch=>ch.setAttribute("aria-pressed",state.ejes.has(ch.dataset.eje)));  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.v===state.vista));
   document.querySelectorAll(".view").forEach(v=>v.hidden = v.id!=="view-"+state.vista);
@@ -588,7 +701,7 @@ function render(){
   $("#btn-add").hidden = !state.canWrite || state.dbMissing;
   document.querySelector('.tab[data-v="fuentes"]').hidden = !state.canWrite;
   document.querySelectorAll(".rev-only").forEach(el=>el.hidden=!state.canWrite);
-  const pn=$("#pub-note"); pn.hidden=!state.publico; if(state.publico) pn.textContent = SNAPSHOT.fecha?`Versión pública · actualizada el ${fmtFecha(SNAPSHOT.fecha)}`:"Versión pública";
+  const pn=$("#pub-note"); pn.hidden=true; if(state.publico) pn.textContent = SNAPSHOT.fecha?`Versión pública · actualizada el ${fmtFecha(SNAPSHOT.fecha)}`:"Versión pública";
 }
 
 /* ---------- detalle ---------- */
@@ -607,8 +720,15 @@ function openDetail(id){
       <dt>Fuente</dt><dd>${esc(it.fuente||"—")}${href?` · <a href="${esc(href)}" target="_blank" rel="noopener">Abrir nota ↗</a>`:""}</dd>
       <dt>Carga</dt><dd>${it.origen==="auto"?"Automática":"Manual"}${it.revisar?" · pendiente de revisión":""}</dd>
     </dl>
+    ${state.publico?`<div class="share">${href?`<a class="btn small primary" href="${esc(href)}" target="_blank" rel="noopener">Leer la nota original</a>`:""}<button class="btn small" type="button" id="d-copy">Copiar enlace a esta noticia</button>${navigator.share?`<button class="btn small" type="button" id="d-share">Compartir</button>`:""}</div>`:""}
+    ${relacionadas(it)}
     ${state.canWrite&&state.db?`<div class="confirm" id="d-actions">${it.revisar?`<button class="btn small primary" type="button" id="d-ok">Marcar como revisada</button>`:""}<button class="btn small" type="button" id="d-edit">Editar</button><button class="btn small danger" type="button" id="d-del">Eliminar</button></div>`:""}`;
-  $("#ov-detail").hidden=false;
+  $("#ov-detail").hidden=false; $("#detail").scrollTop=0;
+  if(state.publico){ try{ history.replaceState(null,"",location.pathname+"?n="+encodeURIComponent(id)+location.hash); }catch(e){} }
+  const linkNota = location.origin+location.pathname+"?n="+encodeURIComponent(id);
+  const dc=$("#d-copy"), ds=$("#d-share");
+  if(dc) dc.onclick=()=>{ (navigator.clipboard?navigator.clipboard.writeText(linkNota):Promise.reject()).then(()=>toast("Enlace copiado")).catch(()=>toast(linkNota)); };
+  if(ds) ds.onclick=()=>{ navigator.share({title:it.titulo, text:`${it.titulo} — Radar Urbano`, url:linkNota}).catch(()=>{}); };
   const de=$("#d-edit"), dd=$("#d-del"), dk=$("#d-ok");
   if(dk) dk.onclick=async()=>{ try{ await state.db.collection("noticias").doc(id).update({revisar:false}); toast("Marcada como revisada"); openDetail(id); }catch(e){ toast("No se pudo actualizar."); } };
   if(de) de.onclick=()=>{ closeOv("#ov-detail"); openForm(it); };
@@ -618,7 +738,24 @@ function openDetail(id){
     $("#d-yes").onclick=async()=>{ try{ await state.db.collection("noticias").doc(id).delete(); closeOv("#ov-detail"); toast("Noticia eliminada"); }catch(e){ toast("No se pudo eliminar: "+(e?.message||"error")); } };
   };
 }
-function closeOv(sel){ $(sel).hidden=true; }
+function relacionadas(it){
+  const todos = visibles().filter(i=>i.id!==it.id).sort((a,b)=>(b.fecha||"").localeCompare(a.fecha||""));
+  const misma = it.alcance==="global" ? [] : todos.filter(i=>cityKey(i)===cityKey(it)).slice(0,4);
+  const usados = new Set(misma.map(i=>i.id));
+  const subs = new Set(it.subtemas||[]);
+  const tema = subs.size ? todos.filter(i=>!usados.has(i.id) && (i.subtemas||[]).some(t=>subs.has(t))).slice(0,4) : [];
+  const fila = i=>`<button type="button" class="relitem" data-rel="${esc(i.id)}"><span>${fmtFecha(i.fecha)}</span><b style="font-weight:500">${i.alcance!=="global"&&cityKey(i)!==cityKey(it)?esc(i.ciudad)+": ":""}${esc(i.titulo)}</b></button>`;
+  return (misma.length?`<div class="rel"><h3>Más noticias de ${esc(it.ciudad)}</h3>${misma.map(fila).join("")}</div>`:"")
+    + (tema.length?`<div class="rel"><h3>Sobre el mismo tema en otras ciudades</h3>${tema.map(fila).join("")}</div>`:"");
+}
+function limpiarURL(){ try{ if(new URLSearchParams(location.search).has("n")) history.replaceState(null,"",location.pathname+location.hash); }catch(e){} }
+function cerrar(ov){ ov.hidden=true; if(ov.id==="ov-detail") limpiarURL(); }
+function closeOv(sel){ cerrar($(sel)); }
+function abrirDesdeURL(){
+  if(state.urlAbierta) return; state.urlAbierta=true;
+  let id=null; try{ id=new URLSearchParams(location.search).get("n"); }catch(e){}
+  if(id && state.items.some(i=>i.id===id)) openDetail(id); else limpiarURL();
+}
 
 /* ---------- formulario ---------- */
 function fillSelect(el, opts, blank){ el.innerHTML=(blank?`<option value="">${blank}</option>`:"")+opts.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join(""); }
@@ -776,14 +913,19 @@ function initControls(){
   document.addEventListener("click",ev=>{
     const c=ev.target.closest(".card"); if(c){ openDetail(c.dataset.id); return; }
     const tr=ev.target.closest("tbody tr[data-city]"); if(tr){ state.ciudad=tr.dataset.city; location.hash="mapa"; return; }
-    if(ev.target.closest("[data-close]")){ ev.target.closest(".overlay").hidden=true; return; }
-    if(ev.target.classList.contains("overlay")) ev.target.hidden=true;
+    const rl=ev.target.closest("[data-rel]"); if(rl){ openDetail(rl.dataset.rel); return; }
+    const mo=ev.target.closest("[data-more]"); if(mo){ const k=mo.dataset.more; state.lim[k]=(state.lim[k]||+mo.dataset.step)+(+mo.dataset.step); render(); return; }
+    const tc=ev.target.closest(".tchip"); if(tc){ state.sub = state.sub===tc.dataset.sub ? "" : tc.dataset.sub; $("#f-sub").value=state.sub; state.ciudad=null; mostrarResultados(); return; }
+    const sb=ev.target.closest("#sidetabs .seg"); if(sb){ state.sideTab=sb.dataset.s; render(); return; }
+    if(ev.target.closest("[data-close]")){ cerrar(ev.target.closest(".overlay")); return; }
+    if(ev.target.classList.contains("overlay")) cerrar(ev.target);
   });
-  document.addEventListener("keydown",ev=>{ if(ev.key==="Escape") document.querySelectorAll(".overlay").forEach(o=>o.hidden=true); });
+  document.addEventListener("keydown",ev=>{ if(ev.key==="Escape") document.querySelectorAll(".overlay").forEach(o=>{ if(!o.hidden) cerrar(o); }); });
   $("#btn-add").onclick=()=>openForm(null);
   $("#btn-assist").onclick=assist;
   $("#form").addEventListener("submit",save);
   $("#i-ejes").addEventListener("change",ev=>{ const v=ev.target.value; if(ev.target.checked){ if(!ejeOrden.includes(v)) ejeOrden.push(v);} else ejeOrden=ejeOrden.filter(x=>x!==v); });
+  $("#foot-ejes").innerHTML = EJES.map(e=>`<div><dt><i class="dot" style="background:${ejeColor(e.id)}"></i>${esc(e.nombre)}</dt><dd>${esc(e.subs.join(", "))}.</dd></div>`).join("");
   buildForm();
 }
 function fromHash(){ const h=location.hash.slice(1); state.vista=["mapa","ejes","cronologia","ciudades","fuentes"].includes(h)?h:"mapa"; if(state.vista==="fuentes"&&!state.canWrite) state.vista="mapa"; render(); }
@@ -794,6 +936,7 @@ function usarCopiaPublica(){
   state.publico=true; state.canWrite=false; state.db=null; state.loaded=true;
   if(state.vista==="fuentes") state.vista="mapa";
   render();
+  abrirDesdeURL();
 }
 async function connect(){
   const cl = window.claude;
@@ -810,7 +953,7 @@ async function connect(){
   db.collection("noticias").onSnapshot(snap=>{
     clearTimeout(timer); vivo=true; state.publico=false;
     state.items = snap.docs.map(d=>({id:d.id, ...d.data()}));
-    state.loaded=true; render();
+    state.loaded=true; render(); abrirDesdeURL();
   }, err=>{ clearTimeout(timer); if(!vivo) usarCopiaPublica(); });
   db.collection("fuentes").onSnapshot(snap=>{ state.fuentes=snap.docs.map(d=>({id:d.id,...d.data()})); if(state.vista==="fuentes") render(); }, ()=>{});
   db.doc("meta/sync").onSnapshot(d=>{ state.sync=d.exists?d.data():null; if(state.vista==="fuentes") render(); }, ()=>{});
